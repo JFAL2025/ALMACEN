@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Productos</title>
+    <!-- Tu CSS personalizado -->
+  <link rel="stylesheet" href="{% static 'inventario/style.css' %}">
+</head>
+<body>
+
+    <h1>Gestión de Productos</h1>
+
+    <!-- Formulario -->
+    <div class="form-card">
+        <h2>Agregar producto</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Guardar</button>
+        </form>
+    </div>
+
+    <!-- Lista -->
+    <h2 style="text-align:center;">Lista de productos</h2>
+    <ul class="product-list">
+        {% for p in productos %}
+            <li>{{ p.nombre }} — B${{ p.precio }} (Stock: {{ p.stock }})</li>
+        {% empty %}
+            <li>No hay productos aún.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
